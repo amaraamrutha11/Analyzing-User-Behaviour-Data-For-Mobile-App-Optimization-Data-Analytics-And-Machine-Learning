@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Behavior Analysis</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            background-image: url('{{ url_for('static', filename='inp2.jpg') }}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.8);
+            display: inline-block;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 800px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 36px;
+            font-weight: bold;
+            font-family: 'Times New Roman', serif;
+            color: #ffcc00;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .btn {
+            display: inline-block;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px 25px;
+            margin: 15px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 90%;
+            max-width: 300px;
+        }
+        .btn-description {
+            background: #007bff;
+            color: white;
+            box-shadow: 0px 4px 10px rgba(0, 123, 255, 0.5);
+        }
+        .btn-description:hover {
+            background: #0056b3;
+        }
+        .btn-detection {
+            background: #28a745;
+            color: white;
+            box-shadow: 0px 4px 10px rgba(40, 167, 69, 0.5);
+        }
+        .btn-detection:hover {
+            background: #218838;
+        }
+        .btn-home {
+            background: #ff6600;
+            color: white;
+            box-shadow: 0px 4px 10px rgba(255, 102, 0, 0.5);
+        }
+        .btn-home:hover {
+            background: #ff3300;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 User Behavior Analysis</h1>
+        <button class="btn btn-description" onclick="location.href='/description'">📄 Description of User Behavior</button>
+        <button class="btn btn-detection" onclick="location.href='/detection'">🔍 User Behavior Detection</button>
+        <button class="btn btn-home" onclick="location.href='/'">🏠 Return to Home</button>
+    </div>
+</body>
+</html>

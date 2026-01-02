@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 User Behavior Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-image: url('{{ url_for('static', filename='inp1.jpg') }}');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.3);
+            max-width: 1300px;
+            margin: auto;
+        }
+        h1 {
+            color: #ffcc00;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 182, 193, 0.8);
+            color: black;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 20px;
+            font-size: 18px;  /* Reduced font size */
+            table-layout: fixed;
+            height: 400px;  /* Reduced table height */
+            overflow-y: scroll; /* Scroll if the content overflows */
+        }
+        th, td {
+            padding: 15px;  /* Reduced padding */
+            border: 1px solid #8a2be2;
+            text-align: center;
+            word-wrap: break-word;
+        }
+        th {
+            background: #8a2be2;
+            color: white;
+            font-size: 22px;
+        }
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        tr:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+        canvas {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            width: 100%;
+            max-width: 700px;
+            height: 300px; /* Reduced height */
+        }
+        .btn {
+            font-size: 18px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+        .btn-return {
+            background: #ff6600;
+            color: white;
+        }
+        .btn-return:hover {
+            background: #ff3300;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 User Behavior Analytics Dashboard</h1>
+        
+        <canvas id="radarChart"></canvas>
+        
+        <table>
+            <tr>
+                <th>📱 App Usage (min/day)</th>
+                <th>📺 Screen Time (hrs/day)</th>
+                <th>🔋 Battery Drain (mAh/day)</th>
+                <th>📦 Installed Apps</th>
+                <th>🌐 Data Usage (MB/day)</th>
+               
+                <th>📊 Prediction</th>
+            </tr>
+            {% for data in user_data %}
+            <tr>
+                <td>📱 {{ data.app_usage }}</td>
+                <td>📺 {{ data.screen_time }}</td>
+                <td>🔋 {{ data.battery_drain }}</td>
+                <td>📦 {{ data.num_apps }}</td>
+                <td>🌐 {{ data.data_usage }}</td>
+                
+                <td><b>📊 {{ data.prediction }}</b></td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <button class="btn btn-return" onclick="location.href='/detection'">🔙 Return to Detection</button>
+    </div>
+    
+    <script>
+        new Chart(document.getElementById('radarChart'), {
+            type: 'radar',
+            data: {
+                labels: ['App Usage', 'Screen Time', 'Battery Drain', 'Installed Apps', 'Data Usage'],
+                datasets: [{
+                    label: 'User Activity Overview',
+                    data: [60, 3, 1500, 50, 800],
+                    backgroundColor: 'rgba(255, 165, 0, 0.5)',
+                    borderColor: '#ffa500',
+                    pointBackgroundColor: '#ff4500',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#ff4500'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    r: {
+                        angleLines: {
+                            color: 'rgba(255, 255, 255, 0.2)'
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.2)'
+                        },
+                        pointLabels: {
+                            color: 'white',
+                            font: {
+                                size: 14
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

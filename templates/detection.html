@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧑‍💻 User Behavior Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('{{ url_for('static', filename='inp1.gif') }}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.8);
+            display: inline-block;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 600px;
+            text-align: left;
+        }
+        h1 {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        label {
+            font-size: 18px;
+            font-weight: bold;
+            color: #00ffcc;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+        }
+        .btn {
+            display: inline-block;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 20px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+        .btn-predict {
+            background: #28a745;
+            color: white;
+        }
+        .btn-predict:hover {
+            background: #218838;
+        }
+        .btn-return {
+            background: #ff6600;
+            color: white;
+        }
+        .btn-return:hover {
+            background: #ff3300;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 User Behavior Detection</h1>
+
+        <form action="/predict" method="post">
+            <label>⏳ App Usage Time (min/day):</label>
+            <input type="number" name="app_usage" min="30" max="600" required>
+
+            <label>📺 Screen On Time (hours/day):</label>
+            <input type="number" step="0.1" name="screen_time" min="1" max="12" required>
+
+            <label>🔋 Battery Drain (mAh/day):</label>
+            <input type="number" name="battery_drain" min="300" max="3000" required>
+
+            <label>📦 Number of Apps Installed:</label>
+            <input type="number" name="num_apps" min="10" max="100" required>
+
+            <label>🌐 Data Usage (MB/day):</label>
+            <input type="number" name="data_usage" min="100" max="2500" required>
+            
+            <label>📱 Device Model:</label><br>
+            <input type="radio" name="device" value="google" required> Google Pixel 5 📱<br>
+            <input type="radio" name="device" value="oneplus"> OnePlus 9 📱<br>
+            <input type="radio" name="device" value="samsung"> Samsung Galaxy S21 📱<br>
+            <input type="radio" name="device" value="xiaomi"> Xiaomi Mi 11 📱<br>
+            <input type="radio" name="device" value="iphone"> iPhone 12 🍏<br>
+
+            <label>🖥️ Operating System:</label><br>
+            <input type="radio" name="os" value="android" required> 🤖 Android<br>
+            <input type="radio" name="os" value="ios"> 🍏 iOS<br>
+
+            <button type="submit" class="btn btn-predict">🚀 Predict</button>
+        </form>
+
+        {% if prediction_text %}
+            <h2 style="color: #ffcc00;">📢 {{ prediction_text }}</h2>
+        {% endif %}
+
+        <button class="btn btn-return" onclick="location.href='/user_behavior'">🔙 Return to User Behavior Analysis</button>
+    </div>
+</body>
+</html>

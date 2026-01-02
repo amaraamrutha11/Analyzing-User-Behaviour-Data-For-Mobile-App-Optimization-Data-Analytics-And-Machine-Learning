@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 User Behavior Analysis Description</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('{{ url_for('static', filename='inp1.jpg') }}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.8);
+            display: inline-block;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 900px;
+            text-align: left;
+        }
+        p, li {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        strong {
+            color: #00ffcc;
+        }
+        .highlight {
+            color: #ff6666;
+        }
+        .btn {
+            display: inline-block;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 20px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-return {
+            background: #ff6600;
+            color: white;
+        }
+        .btn-return:hover {
+            background: #ff3300;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Description of User Behavior Analysis</h1>
+
+        <h2 class="highlight">📌 Introduction</h2>
+        <p>
+            User Behavior Analysis involves studying how users interact with mobile applications and digital platforms. 📱  
+            It helps in predicting user engagement, usage patterns, and classifying users into different categories based on their behavior. 🧠📊
+        </p>
+
+        <h2 class="highlight">📥 Input Attributes</h2>
+        <p>🔍 The analysis is based on various attributes collected from users' devices and usage habits:</p>
+        <ul>
+            <li><strong>⏳ App Usage Time (min/day):</strong> Total time spent using apps.</li>
+            <li><strong>📺 Screen On Time (hours/day):</strong> Total duration the screen remains active.</li>
+            <li><strong>🔋 Battery Drain (mAh/day):</strong> Battery consumption per day.</li>
+            <li><strong>📦 Number of Apps Installed:</strong> Total installed applications.</li>
+            <li><strong>🌐 Data Usage (MB/day):</strong> Daily internet data consumption.</li>
+            <li><strong>👶 Age:</strong> Age of the user.</li>
+            <li><strong>🚻 Gender:</strong> Male/Female/Other classification.</li>
+            <li><strong>📱 Device Model:</strong> Specific models like Google Pixel 5, OnePlus 9, etc.</li>
+            <li><strong>🖥️ Operating System:</strong> Whether the user is on Android or iOS.</li>
+        </ul>
+
+        <h2 class="highlight">⚙️ Theory & Working</h2>
+        <p>
+            User behavior analysis is powered by **Machine Learning** 🤖, particularly **Support Vector Machines (SVM)** 📊,  
+            which is trained on historical data to classify users based on their usage patterns.  
+            The model processes numerical and categorical inputs to predict a user’s behavior type. 🚀
+        </p>
+
+        <h2 class="highlight">🎯 Uses</h2>
+        <ul>
+            <li>🛍️ Helps in personalizing app recommendations.</li>
+            <li>📲 Assists in optimizing mobile applications for different users.</li>
+            <li>📉 Identifies power users and inactive users.</li>
+            <li>📢 Predicts user churn and helps in retention strategies.</li>
+        </ul>
+
+        <h2 class="highlight">🌍 Applications</h2>
+        <ul>
+            <li>📡 Social media engagement tracking.</li>
+            <li>📈 Mobile app marketing and advertising strategies.</li>
+            <li>🔋 Battery optimization for different usage patterns.</li>
+            <li>🎮 Gaming industry for analyzing gaming habits.</li>
+        </ul>
+
+        <h2 class="highlight">✅ Advantages</h2>
+        <ul>
+            <li>🚀 Improves user experience through customized services.</li>
+            <li>📉 Reduces app uninstalls by optimizing performance.</li>
+            <li>🎯 Helps businesses target specific user groups.</li>
+            <li>🔐 Enhances mobile security by detecting unusual usage patterns.</li>
+        </ul>
+
+        <button class="btn btn-return" onclick="location.href='/user_behavior'">🔙 Return to User Behavior Analysis</button>
+    </div>
+</body>
+</html>

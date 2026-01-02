@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📞 Contact Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('{{ url_for('static', filename='inp3.jpg') }}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        p {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        strong {
+            color: #00ffcc;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.7);
+            display: inline-block;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        .btn {
+            display: inline-block;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 20px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-home {
+            background: #ff6600;
+            color: white;
+        }
+        .btn-home:hover {
+            background: #ff3300;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 User Behavior Details</h1>
+        <p><strong>📝 Name:</strong> <span style="color:#ff6666;">User Behavior Analysis</span></p>
+        <p><strong>👥 Types of Users:</strong> <span style="color:#66ff66;">💡 Light, ⚖️ Moderate, 🔥 Heavy, 🎮 Gamer, 📱 Social Media Addict</span></p>
+        <p><strong>🛍️ Types of Products:</strong> <span style="color:#6699ff;">📱 Mobile Apps, 🌐 Internet Services</span></p>
+        <p><strong>📧 Contact:</strong> <span style="color:#ffff66;">📩 userbehaviorstudent@example.com</span></p> 
+        <button class="btn btn-home" onclick="location.href='/'">🏠 Return to Home</button>
+    </div>
+</body>
+</html>
